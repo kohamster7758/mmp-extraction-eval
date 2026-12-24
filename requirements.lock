@@ -1,0 +1,15 @@
+# Versions this kit was built and checked against, on 2026-12-22.
+# Python 3.13.7 on Windows 11. Earlier Python back to 3.10 is expected to work;
+# that has not been checked, so it is not claimed.
+#
+#   python -m pip install -r requirements.lock
+#
+# anthropic is needed only by run.py when it calls the API. Everything else --
+# building the cases, scoring a saved answer, the tests -- runs without it.
+# It is pinned rather than given a floor: the request run.py sends carries no
+# sampling parameter and sets the effort level in output_config, which is the
+# shape of the 2.x SDK. An earlier anthropic takes a different one.
+
+rdkit==2026.3.5
+pytest==9.2.0
+anthropic==2.24.0

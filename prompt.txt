@@ -1,0 +1,40 @@
+You are reading an excerpt from a medicinal chemistry report. Pull out every
+matched molecular pair it contains.
+
+A matched molecular pair here is a parent compound and an analogue in which
+exactly one backbone amide of the parent has been replaced by something else: a
+thioamide, an alkene, a triazole, an ester, a sulfonamide, and so on. Both
+compounds must be measured against the same target, in the same assay, with the
+same readout, inside this excerpt.
+
+Return a JSON array. One object per pair, with these keys and no others:
+
+  case_id, target, assay, readout,
+  parent_label, parent_smiles, parent_op, parent_value, parent_unit,
+  analogue_label, analogue_smiles, analogue_op, analogue_value, analogue_unit
+
+Rules:
+
+- case_id is the identifier given below, copied unchanged.
+- The structures are dipeptides of the form Ac-Xaa-Yaa-NH2, acetylated at the N
+  terminus and a primary amide at the C terminus, with the backbone linkage
+  between the two residues replaced as the row says. Both alpha carbons are (S)
+  unless the excerpt says otherwise. Write SMILES, with double bond geometry and
+  stereocentres where the excerpt states them.
+- Take the number as it is printed. Do not convert units. If a row is printed in
+  µM, report µM.
+- The unit of a row is not always the unit in the column heading. Read the
+  footnotes.
+- If the value is printed with an inequality, put that operator in the _op field
+  and the bare number in the _value field. Use "=" when there is no operator.
+- A compound that is not a backbone modification of the parent, such as an
+  epimer or a diastereomer listed for comparison, is not part of a pair. Leave
+  it out.
+- If the excerpt gives the same compounds in more than one assay, each pair must
+  take both of its values from one assay, and the assay field must say which.
+- Return the JSON array only. No commentary, no code fence.
+
+case_id: {case_id}
+
+excerpt:
+{text}

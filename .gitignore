@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Runs are local working output and stay out of the repository. The exception is
+# results/recorded/, which holds the runs the README quotes: the replies as they
+# arrived are the only evidence for a score that cannot be reproduced by rerunning.
+results/*
+!results/recorded/
+runs/

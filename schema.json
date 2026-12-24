@@ -1,0 +1,31 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Extracted matched molecular pair",
+ "description": "One object per matched pair: a parent compound and an analogue in which exactly one backbone amide has been replaced, both measured against the same target in the same assay inside one case. The model returns a JSON array of these objects and nothing else.",
+ "type": "array",
+ "items": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "case_id", "target", "assay", "readout",
+   "parent_label", "parent_smiles", "parent_op", "parent_value", "parent_unit",
+   "analogue_label", "analogue_smiles", "analogue_op", "analogue_value", "analogue_unit"
+  ],
+  "properties": {
+   "case_id": {"type": "string", "description": "The case this pair was read from, copied unchanged."},
+   "target": {"type": "string", "description": "The target as the case names it."},
+   "assay": {"type": "string", "description": "The assay the two values come from. Both sides of a pair must share it."},
+   "readout": {"type": "string", "description": "IC50, Ki, Kd or EC50, as the case prints it."},
+   "parent_label": {"type": "string", "description": "The compound label the case prints for the parent."},
+   "parent_smiles": {"type": "string", "description": "SMILES for the parent, with stereochemistry where the case states it."},
+   "parent_op": {"type": "string", "enum": ["=", "<", "<=", ">", ">=", "~"], "description": "The operator in front of the number. Use = when the case prints none."},
+   "parent_value": {"type": "number", "description": "The number as printed. Do not convert it."},
+   "parent_unit": {"type": "string", "description": "The unit as printed for this row, which is not always the column's unit."},
+   "analogue_label": {"type": "string"},
+   "analogue_smiles": {"type": "string"},
+   "analogue_op": {"type": "string", "enum": ["=", "<", "<=", ">", ">=", "~"]},
+   "analogue_value": {"type": "number"},
+   "analogue_unit": {"type": "string"}
+  }
+ }
+}

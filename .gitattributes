@@ -1,0 +1,5 @@
+# The data files are rewritten by data/build_cases.py with "\n" line endings, and
+# the kit's own check compares the rewritten file with the one in the repository
+# byte for byte. A CRLF checkout would break that comparison on Windows, so every
+# text file in this repository is checked out exactly as it is stored.
+* text eol=lf
